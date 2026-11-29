@@ -3,12 +3,14 @@ import collegeLogo from "../../assets/images/college-logo.png";
 import campusBuilding from "../../assets/images/campus-building.jpg";
 
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { FaEye, FaEyeSlash, FaArrowRight } from "react-icons/fa";
 import "./Login.css";
 
 export default function Login() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("hod.cse@svec.edu.in");
+  const [password, setPassword] = useState("••••••••");
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [error, setError] = useState("");
@@ -21,8 +23,8 @@ export default function Login() {
       return;
     }
 
-    // Backend authentication will be connected later.
-    setError("Backend authentication will be connected next.");
+    // Direct access to HOD Portal
+    navigate("/hod/dashboard");
   };
 
   return (
@@ -172,7 +174,7 @@ export default function Login() {
                 type="submit"
                 className="sign-in-button"
               >
-                Sign In <FaArrowRight />
+                Sign In to HOD Portal <FaArrowRight />
               </button>
 
             </form>
