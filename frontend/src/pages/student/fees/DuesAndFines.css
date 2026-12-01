@@ -1,0 +1,215 @@
+
+.dues-page {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+}
+
+.dues-heading h2 {
+  color: #142b50;
+  margin: 0 0 7px;
+}
+
+.dues-heading p {
+  color: #788397;
+  font-size: 14px;
+  margin: 0;
+}
+
+.dues-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.dues-summary-card,
+.dues-detail-card,
+.dues-info-card {
+  background: white;
+  border: 1px solid #e8edf3;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 3px 12px rgba(20, 43, 80, 0.04);
+}
+
+.dues-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff5dc;
+  color: #bd922b;
+}
+
+.dues-icon.overdue-icon {
+  background: #fff0ed;
+  color: #d64c3f;
+}
+
+.dues-icon.fine-icon {
+  background: #fff2df;
+  color: #c17b20;
+}
+
+.dues-summary-card p {
+  color: #788397;
+  font-size: 14px;
+  margin: 13px 0 7px;
+}
+
+.dues-summary-card h3 {
+  color: #142b50;
+  font-size: 24px;
+  margin: 0 0 7px;
+}
+
+.dues-summary-card small {
+  color: #929bab;
+  font-size: 12px;
+}
+
+.dues-alert {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: #fff4ef;
+  border: 1px solid #f4d5ca;
+  color: #cf513d;
+  border-radius: 10px;
+  padding: 17px;
+}
+
+.dues-alert strong {
+  font-size: 14px;
+}
+
+.dues-alert p {
+  color: #8b625a;
+  font-size: 13px;
+  margin: 6px 0 0;
+  line-height: 1.6;
+}
+
+.dues-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #bd922b;
+  margin-bottom: 20px;
+}
+
+.dues-card-heading h3 {
+  color: #142b50;
+  margin: 0 0 7px;
+}
+
+.dues-card-heading p {
+  color: #788397;
+  font-size: 13px;
+  margin: 0;
+}
+
+.dues-table-wrapper {
+  overflow-x: auto;
+}
+
+.dues-table {
+  width: 100%;
+  min-width: 750px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.dues-table th {
+  background: #f5f7fb;
+  color: #536176;
+  font-size: 13px;
+  padding: 14px;
+}
+
+.dues-table td {
+  color: #34445b;
+  font-size: 13px;
+  padding: 15px 14px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.dues-table tfoot td {
+  background: #f8f9fc;
+  color: #142b50;
+  font-weight: 700;
+}
+
+.dues-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dues-status.overdue {
+  background: #fff0ed;
+  color: #d64c3f;
+}
+
+.dues-status.upcoming {
+  background: #fff5dc;
+  color: #a8791e;
+}
+
+.dues-information-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.dues-info-icon {
+  display: inline-flex;
+  color: #bd922b;
+  background: #fff5dc;
+  padding: 11px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
+.dues-info-icon.fine {
+  color: #c17b20;
+  background: #fff2df;
+}
+
+.dues-info-icon.paid {
+  color: #18865b;
+  background: #e6f7ef;
+}
+
+.dues-info-card h3 {
+  color: #142b50;
+  font-size: 15px;
+  margin: 0 0 9px;
+}
+
+.dues-info-card p {
+  color: #788397;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+@media (max-width: 850px) {
+  .dues-summary-grid,
+  .dues-information-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .dues-summary-grid,
+  .dues-information-grid {
+    grid-template-columns: 1fr;
+  }
+}

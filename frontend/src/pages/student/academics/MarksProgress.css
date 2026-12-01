@@ -1,0 +1,610 @@
+
+.marks-progress-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: #24344d;
+}
+
+.marks-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.marks-eyebrow {
+  color: #b18a19;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.marks-page-header h1 {
+  margin: 8px 0;
+  color: #10264b;
+  font-size: 29px;
+  font-weight: 750;
+}
+
+.marks-page-header p {
+  margin: 0;
+  color: #78869b;
+  font-size: 14px;
+}
+
+.marks-header-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  color: #10264b;
+  background: #f5c842;
+  border-radius: 15px;
+  flex-shrink: 0;
+}
+
+.marks-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.marks-summary-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e9edf3;
+  border-radius: 13px;
+  box-shadow: 0 3px 12px rgba(16, 38, 75, 0.04);
+}
+
+.marks-summary-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.marks-summary-icon.purple {
+  color: #7652bc;
+  background: #f0eaff;
+}
+
+.marks-summary-icon.blue {
+  color: #3272c8;
+  background: #eaf2ff;
+}
+
+.marks-summary-icon.gold {
+  color: #a47b0d;
+  background: #fff6d9;
+}
+
+.marks-summary-icon.green {
+  color: #26956a;
+  background: #e7f8ef;
+}
+
+.marks-summary-card span {
+  color: #78869b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.marks-summary-card h2 {
+  margin: 5px 0 3px;
+  color: #10264b;
+  font-size: 25px;
+}
+
+.marks-summary-card small {
+  color: #9aa5b5;
+  font-size: 11px;
+}
+
+.marks-overview-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 18px;
+}
+
+.marks-panel {
+  min-width: 0;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #e9edf3;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(16, 38, 75, 0.035);
+}
+
+.marks-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 23px;
+}
+
+.marks-section-heading h2 {
+  margin: 0;
+  color: #10264b;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.marks-section-heading p {
+  margin: 6px 0 0;
+  color: #8995a7;
+  font-size: 12px;
+}
+
+.marks-section-heading > svg {
+  color: #bd941d;
+  flex-shrink: 0;
+}
+
+.semester-chart {
+  height: 205px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  gap: 15px;
+  padding: 15px 10px 0;
+  border-bottom: 1px solid #e9edf3;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 48px,
+    #f0f2f6 49px,
+    transparent 50px
+  );
+}
+
+.semester-chart-item {
+  height: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+
+.semester-chart-value {
+  color: #10264b;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.semester-bar-track {
+  width: min(45px, 75%);
+  height: 150px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  border-radius: 7px 7px 0 0;
+  background: #f0f3f8;
+}
+
+.semester-bar {
+  width: 100%;
+  min-height: 5px;
+  background: linear-gradient(180deg, #f5cf55, #d9a91e);
+  border-radius: 7px 7px 0 0;
+}
+
+.semester-chart-item > span {
+  color: #78869b;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  color: #8793a5;
+  font-size: 11px;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e4b52f;
+}
+
+.grade-list {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  padding: 8px 0;
+}
+
+.grade-row {
+  display: grid;
+  grid-template-columns: 35px 1fr 20px;
+  align-items: center;
+  gap: 12px;
+}
+
+.grade-row > strong {
+  color: #10264b;
+  font-size: 13px;
+}
+
+.grade-row > span {
+  color: #78869b;
+  font-size: 12px;
+  text-align: right;
+}
+
+.grade-track {
+  height: 10px;
+  overflow: hidden;
+  background: #f0f2f6;
+  border-radius: 20px;
+}
+
+.grade-fill {
+  height: 100%;
+  background: #e5b52f;
+  border-radius: 20px;
+}
+
+.grade-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 12px;
+  color: #27845d;
+  background: #effaf4;
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+.internal-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.internal-card {
+  padding: 16px;
+  border: 1px solid #edf0f5;
+  border-radius: 11px;
+}
+
+.internal-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.internal-card-heading h3 {
+  margin: 0 0 5px;
+  color: #263b59;
+  font-size: 13px;
+}
+
+.internal-card-heading span {
+  color: #929daf;
+  font-size: 11px;
+}
+
+.internal-card-heading > strong {
+  color: #10264b;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.internal-progress-track {
+  height: 7px;
+  margin: 15px 0;
+  overflow: hidden;
+  background: #eef1f6;
+  border-radius: 20px;
+}
+
+.internal-progress-fill {
+  height: 100%;
+  background: #e5b52f;
+  border-radius: 20px;
+}
+
+.internal-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 15px;
+}
+
+.internal-breakdown span {
+  color: #8a96a8;
+  font-size: 10px;
+}
+
+.internal-breakdown strong {
+  color: #42536c;
+}
+
+.marks-table-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.marks-search {
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  border: 1px solid #e6eaf0;
+  border-radius: 8px;
+  color: #8c98aa;
+}
+
+.marks-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  color: #34445d;
+  background: transparent;
+  font-size: 12px;
+}
+
+.grade-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.grade-filter button {
+  padding: 8px 12px;
+  border: 1px solid #e6eaf0;
+  border-radius: 7px;
+  color: #65738a;
+  background: #ffffff;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.grade-filter button.active {
+  color: #10264b;
+  background: #fff5d4;
+  border-color: #e6bd43;
+  font-weight: 700;
+}
+
+.marks-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.marks-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.marks-table th {
+  padding: 13px 12px;
+  color: #7e8ba0;
+  background: #f7f8fb;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.marks-table td {
+  padding: 15px 12px;
+  border-bottom: 1px solid #edf0f5;
+  color: #52627a;
+  font-size: 12px;
+}
+
+.subject-name-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.subject-name-cell strong {
+  color: #263b59;
+  font-size: 12px;
+}
+
+.subject-name-cell span {
+  color: #929daf;
+  font-size: 10px;
+}
+
+.grade-badge {
+  display: inline-block;
+  min-width: 34px;
+  padding: 5px 8px;
+  color: #8a6810;
+  background: #fff5d6;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 750;
+}
+
+.performance-status {
+  color: #27845d;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.marks-empty {
+  padding: 25px !important;
+  color: #8995a7 !important;
+  text-align: center;
+}
+
+.marks-table-note {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 16px;
+  color: #7c8a9e;
+  font-size: 11px;
+}
+
+.marks-table-note svg {
+  color: #29966a;
+}
+
+.semester-history-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.semester-history-card {
+  padding: 17px 12px;
+  background: #f8f9fc;
+  border: 1px solid #edf0f5;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.semester-history-card > span {
+  color: #78869b;
+  font-size: 11px;
+}
+
+.semester-history-card h3 {
+  margin: 10px 0 2px;
+  color: #10264b;
+  font-size: 25px;
+}
+
+.semester-history-card small {
+  color: #9aa5b5;
+  font-size: 10px;
+}
+
+.semester-credit {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #e8ecf2;
+  color: #9b781b;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.marks-information {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  color: #53647d;
+  background: #fff9e8;
+  border: 1px solid #f1e4b9;
+  border-radius: 10px;
+}
+
+.marks-information > svg {
+  flex-shrink: 0;
+  color: #b18a19;
+}
+
+.marks-information strong {
+  color: #775b13;
+  font-size: 12px;
+}
+
+.marks-information p {
+  margin: 5px 0 0;
+  color: #8a7950;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+@media (max-width: 1100px) {
+  .marks-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .semester-history-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 800px) {
+  .marks-overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .internal-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .marks-progress-page {
+    gap: 16px;
+  }
+
+  .marks-page-header h1 {
+    font-size: 23px;
+  }
+
+  .marks-page-header p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .marks-header-icon {
+    width: 45px;
+    height: 45px;
+  }
+
+  .marks-summary-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .marks-summary-card {
+    padding: 15px;
+  }
+
+  .marks-panel {
+    padding: 16px;
+  }
+
+  .marks-section-heading h2 {
+    font-size: 15px;
+  }
+
+  .marks-table-controls {
+    align-items: stretch;
+  }
+
+  .marks-search {
+    min-width: 100%;
+  }
+
+  .semester-history-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .internal-breakdown {
+    flex-direction: column;
+    gap: 7px;
+  }
+}

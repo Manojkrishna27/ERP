@@ -1,0 +1,269 @@
+
+.service-charges-page {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+}
+
+.service-heading,
+.service-card-heading,
+.service-progress-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  color: #bd922b;
+}
+
+.service-heading h2,
+.service-card-heading h3,
+.service-progress-heading h3 {
+  color: #142b50;
+  margin: 0 0 7px;
+}
+
+.service-heading p,
+.service-card-heading p,
+.service-progress-heading p {
+  color: #788397;
+  font-size: 13px;
+  margin: 0;
+}
+
+.service-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.service-summary-card,
+.service-progress-card,
+.service-list-card,
+.service-information-card {
+  background: white;
+  border: 1px solid #e8edf3;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 3px 12px rgba(20, 43, 80, 0.04);
+}
+
+.service-summary-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff5dc;
+  color: #bd922b;
+}
+
+.service-summary-icon.paid {
+  background: #e6f7ef;
+  color: #18865b;
+}
+
+.service-summary-icon.pending {
+  background: #fff2df;
+  color: #c17b20;
+}
+
+.service-summary-card p {
+  color: #788397;
+  font-size: 13px;
+  margin: 13px 0 7px;
+}
+
+.service-summary-card h3 {
+  color: #142b50;
+  font-size: 24px;
+  margin: 0;
+}
+
+.service-progress-heading strong {
+  color: #bd922b;
+  font-size: 22px;
+}
+
+.service-progress-track {
+  width: 100%;
+  height: 10px;
+  background: #edf0f5;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 23px 0 12px;
+}
+
+.service-progress-fill {
+  height: 100%;
+  background: #bd922b;
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.service-progress-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #788397;
+  font-size: 12px;
+}
+
+.service-card-heading {
+  margin-bottom: 20px;
+}
+
+.service-table-wrapper {
+  overflow-x: auto;
+}
+
+.service-table {
+  width: 100%;
+  min-width: 750px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.service-table th {
+  background: #f5f7fb;
+  color: #536176;
+  font-size: 13px;
+  padding: 14px;
+}
+
+.service-table td {
+  color: #34445b;
+  font-size: 13px;
+  padding: 15px 14px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.service-table tfoot td {
+  background: #f8f9fc;
+  color: #142b50;
+  font-weight: 700;
+}
+
+.service-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.service-name-cell > span {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background: #fff5dc;
+  color: #bd922b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.service-name-cell strong {
+  display: block;
+  color: #142b50;
+  font-size: 13px;
+}
+
+.service-name-cell small {
+  display: block;
+  color: #929bab;
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.service-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 20px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.service-status.paid {
+  background: #e6f7ef;
+  color: #18865b;
+}
+
+.service-status.pending {
+  background: #fff5dc;
+  color: #a8791e;
+}
+
+.service-information-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.service-information-card > span {
+  display: inline-flex;
+  padding: 11px;
+  background: #fff5dc;
+  color: #bd922b;
+  border-radius: 9px;
+  margin-bottom: 14px;
+}
+
+.service-information-card h3 {
+  color: #142b50;
+  font-size: 15px;
+  margin: 0 0 9px;
+}
+
+.service-information-card p {
+  color: #788397;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.service-note {
+  display: flex;
+  gap: 13px;
+  align-items: flex-start;
+  padding: 18px;
+  background: #fff9e9;
+  border: 1px solid #f3e6bd;
+  border-radius: 10px;
+  color: #bd922b;
+}
+
+.service-note strong {
+  color: #142b50;
+  font-size: 14px;
+}
+
+.service-note p {
+  color: #788397;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 6px 0 0;
+}
+
+@media (max-width: 850px) {
+  .service-summary-grid,
+  .service-information-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .service-summary-grid,
+  .service-information-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-heading {
+    align-items: flex-start;
+  }
+
+  .service-progress-labels {
+    flex-direction: column;
+  }
+}

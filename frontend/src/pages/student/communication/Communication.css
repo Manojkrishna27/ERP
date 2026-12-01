@@ -1,0 +1,522 @@
+
+.communication-page {
+  padding: 28px;
+  color: #1e293b;
+}
+
+.communication-heading {
+  margin-bottom: 28px;
+}
+
+.communication-breadcrumb {
+  color: #b58a25;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+.communication-heading h1 {
+  color: #102b50;
+  font-size: 28px;
+  margin: 0 0 8px;
+}
+
+.communication-heading p {
+  color: #64748b;
+  margin: 0;
+}
+
+.communication-welcome {
+  background: linear-gradient(120deg, #102b50, #1d4776);
+  color: white;
+  padding: 28px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+}
+
+.communication-welcome h2 {
+  margin: 0 0 10px;
+}
+
+.communication-welcome p {
+  margin: 0;
+  color: #e2e8f0;
+  line-height: 1.6;
+}
+
+.communication-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.communication-module-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 22px;
+  min-height: 155px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.communication-module-card:hover {
+  border-color: #c49a35;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(16, 43, 80, 0.09);
+}
+
+.communication-icon,
+.event-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  background: #fff6df;
+  color: #a77a13;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.communication-module-card strong {
+  color: #102b50;
+  font-size: 15px;
+}
+
+.communication-open {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #a77a13;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: auto;
+}
+
+.communication-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: #102b50;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 7px;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.communication-back-button:hover {
+  background: #1d4776;
+}
+
+.communication-active-title {
+  color: #102b50;
+  font-size: 21px;
+  margin: 0 0 18px;
+}
+
+.communication-panel {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 3px 12px rgba(16, 43, 80, 0.04);
+}
+
+.communication-panel h2 {
+  color: #102b50;
+  font-size: 21px;
+  margin: 0 0 10px;
+}
+
+.communication-description,
+.communication-muted {
+  color: #64748b;
+  font-size: 13px;
+  margin: 0 0 20px;
+}
+
+.communication-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.communication-section-heading h2 {
+  margin-bottom: 6px;
+}
+
+.communication-section-heading p {
+  color: #64748b;
+  margin: 0;
+  font-size: 13px;
+}
+
+.communication-section-heading select {
+  border: 1px solid #cbd5e1;
+  padding: 10px;
+  border-radius: 7px;
+  color: #334155;
+  background: white;
+}
+
+.notice-card {
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  padding: 18px;
+  margin-bottom: 13px;
+  cursor: pointer;
+  color: inherit;
+}
+
+.notice-card:hover {
+  border-color: #c49a35;
+  background: #fffdf7;
+}
+
+.notice-card-top,
+.notice-footer,
+.message-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.communication-category {
+  display: inline-block;
+  background: #eaf0f8;
+  color: #17365d;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.priority-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.priority-badge.urgent {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.priority-badge.important {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.priority-badge.normal {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.notice-card h3 {
+  color: #102b50;
+  font-size: 16px;
+  margin: 13px 0 8px;
+}
+
+.notice-card > p {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 15px;
+}
+
+.notice-footer {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 12px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.notice-detail {
+  padding: 10px 0;
+}
+
+.notice-detail h2 {
+  margin: 15px 0 10px;
+}
+
+.notice-detail > p:last-of-type {
+  color: #334155;
+  line-height: 1.8;
+  margin: 25px 0;
+}
+
+.message-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px;
+  margin-bottom: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  background: white;
+  text-align: left;
+  cursor: pointer;
+  color: #334155;
+}
+
+.message-card:hover {
+  border-color: #c49a35;
+}
+
+.message-card.unread {
+  background: #f8fafc;
+  border-left: 4px solid #c49a35;
+}
+
+.message-avatar {
+  min-width: 42px;
+  height: 42px;
+  background: #eaf0f8;
+  color: #17365d;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.message-card-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.message-card-content strong {
+  color: #102b50;
+}
+
+.message-card-content h3 {
+  font-size: 14px;
+  margin: 7px 0;
+  color: #334155;
+}
+
+.message-card-content p {
+  color: #64748b;
+  font-size: 13px;
+  margin: 0 0 8px;
+}
+
+.message-card-content small {
+  color: #94a3b8;
+}
+
+.unread-dot {
+  background: #fff0c2;
+  color: #946b10;
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 20px;
+}
+
+.message-content {
+  background: #f8fafc;
+  padding: 20px;
+  border-radius: 9px;
+  line-height: 1.8;
+  color: #334155;
+  margin-top: 22px;
+}
+
+.preference-group {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.preference-group h3 {
+  color: #102b50;
+  margin: 0 0 15px;
+  font-size: 16px;
+}
+
+.preference-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0;
+  border-top: 1px solid #e2e8f0;
+}
+
+.preference-row strong {
+  color: #334155;
+  font-size: 14px;
+}
+
+.preference-row p {
+  color: #64748b;
+  font-size: 12px;
+  margin: 5px 0 0;
+}
+
+.toggle-switch {
+  width: 45px;
+  min-width: 45px;
+  height: 24px;
+  border: none;
+  border-radius: 20px;
+  background: #cbd5e1;
+  padding: 3px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.toggle-switch span {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  transition: 0.2s;
+}
+
+.toggle-switch.enabled {
+  background: #17365d;
+}
+
+.toggle-switch.enabled span {
+  transform: translateX(21px);
+}
+
+.communication-note {
+  background: #fff8e8;
+  color: #765719;
+  padding: 13px 15px;
+  border-radius: 7px;
+  font-size: 13px;
+  margin-top: 20px;
+}
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.event-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.event-card-icon {
+  margin-bottom: 15px;
+}
+
+.event-card h3 {
+  color: #102b50;
+  font-size: 16px;
+  margin: 12px 0 8px;
+}
+
+.event-card > p {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 60px;
+}
+
+.event-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.event-details span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.event-register-button {
+  width: 100%;
+  background: #102b50;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.event-register-button:hover {
+  background: #1d4776;
+}
+
+.event-register-button:disabled {
+  background: #e2e8f0;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+.communication-empty {
+  color: #64748b;
+  padding: 20px 0;
+}
+
+@media (max-width: 800px) {
+  .communication-grid,
+  .event-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .communication-page {
+    padding: 16px;
+  }
+
+  .communication-panel {
+    padding: 16px;
+  }
+
+  .communication-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .communication-section-heading select {
+    width: 100%;
+  }
+
+  .notice-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .message-card {
+    padding: 12px;
+  }
+
+  .communication-heading h1 {
+    font-size: 23px;
+  }
+}

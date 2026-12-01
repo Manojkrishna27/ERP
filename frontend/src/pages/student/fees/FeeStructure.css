@@ -1,0 +1,179 @@
+
+.fee-structure {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.fee-section-heading,
+.fee-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.fee-section-heading h2,
+.fee-card-heading h3 {
+  color: #142b50;
+  margin: 0 0 7px;
+}
+
+.fee-section-heading p,
+.fee-card-heading p {
+  color: #788397;
+  margin: 0;
+  font-size: 14px;
+}
+
+.semester-select {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.semester-select label {
+  color: #536176;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.semester-select select {
+  padding: 10px 14px;
+  border: 1px solid #dce2ec;
+  border-radius: 8px;
+  color: #142b50;
+  background: white;
+  outline: none;
+}
+
+.fee-structure-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.fee-summary-card,
+.fee-detail-card {
+  background: #fff;
+  border: 1px solid #e8edf3;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 3px 12px rgba(20, 43, 80, 0.04);
+}
+
+.fee-summary-card p {
+  color: #778397;
+  font-size: 14px;
+  margin: 14px 0 8px;
+}
+
+.fee-summary-card h3 {
+  color: #142b50;
+  font-size: 24px;
+  margin: 0;
+}
+
+.fee-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #bd922b;
+  background: #fff5dc;
+}
+
+.fee-icon.paid {
+  color: #18865b;
+  background: #e6f7ef;
+}
+
+.fee-icon.pending {
+  color: #c17b20;
+  background: #fff2df;
+}
+
+.fee-card-heading {
+  margin-bottom: 20px;
+  color: #bd922b;
+}
+
+.fee-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.fee-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+  text-align: left;
+}
+
+.fee-table th {
+  background: #f5f7fb;
+  color: #536176;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 14px;
+}
+
+.fee-table td {
+  padding: 15px 14px;
+  border-bottom: 1px solid #edf0f5;
+  color: #34445b;
+  font-size: 13px;
+}
+
+.fee-table tfoot td {
+  background: #f8f9fc;
+  color: #142b50;
+  font-weight: 700;
+}
+
+.fee-paid-badge {
+  background: #e6f7ef;
+  color: #18865b;
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.receipt-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #142b50;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 11px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.receipt-download-btn:hover {
+  background: #bd922b;
+}
+
+@media (max-width: 768px) {
+  .fee-structure-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .fee-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .semester-select {
+    width: 100%;
+  }
+
+  .semester-select select {
+    width: 100%;
+  }
+}

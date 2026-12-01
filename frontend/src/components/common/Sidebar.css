@@ -1,0 +1,100 @@
+
+.student-sidebar {
+  width: 260px;
+  min-height: 100vh;
+  background: #10264b;
+  color: #ffffff;
+  padding: 25px 16px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 10px 32px;
+}
+
+.brand-icon {
+  width: 45px;
+  height: 45px;
+  background: #f5c842;
+  color: #10264b;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+}
+
+.sidebar-brand h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 23px;
+  color: #ffffff;
+}
+
+.sidebar-brand span {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  color: #f5c842;
+  margin-top: 3px;
+}
+
+.sidebar-section-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: #94a7c4;
+  padding: 0 12px;
+  margin-bottom: 13px;
+}
+
+.sidebar-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sidebar-link {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 13px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #c7d3e5;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.sidebar-link:hover {
+  background: #1c3b68;
+  color: #ffffff;
+}
+
+.sidebar-link.active {
+  background: #f5c842;
+  color: #10264b;
+  font-weight: 700;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding-top: 25px;
+  border-top: 1px solid #294266;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.logout-link {
+  color: #ffb5b5;
+  font-family: inherit;
+}

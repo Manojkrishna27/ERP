@@ -1,0 +1,373 @@
+
+.settings-page {
+  padding: 28px;
+  min-height: 100vh;
+  color: #172554;
+}
+
+.settings-header {
+  background: linear-gradient(135deg, #102653, #1e3a70);
+  color: #fff;
+  padding: 28px;
+  border-radius: 14px;
+  margin-bottom: 25px;
+}
+
+.settings-header span {
+  color: #facc15;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.settings-header h1 {
+  font-size: 28px;
+  margin: 8px 0;
+}
+
+.settings-header p {
+  color: #dbeafe;
+  margin: 0;
+  font-size: 14px;
+}
+
+.settings-layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.settings-sidebar,
+.settings-main {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  padding: 22px;
+}
+
+.settings-sidebar h3 {
+  font-size: 16px;
+  color: #102653;
+  margin: 0 0 18px;
+}
+
+.settings-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #475569;
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+  margin-bottom: 7px;
+  transition: 0.2s;
+}
+
+.settings-menu-item:hover {
+  background: #f1f5f9;
+}
+
+.settings-menu-item.selected {
+  background: #eff6ff;
+  color: #17356b;
+  font-weight: 700;
+  border-left: 4px solid #d4a017;
+}
+
+.settings-menu-item svg {
+  flex-shrink: 0;
+}
+
+.settings-content h2 {
+  color: #102653;
+  font-size: 21px;
+  margin: 0 0 8px;
+}
+
+.settings-description {
+  color: #64748b;
+  font-size: 14px;
+  margin: 0 0 25px;
+}
+
+.settings-profile-avatar {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  background: #f8fafc;
+  border-radius: 10px;
+  margin-bottom: 25px;
+}
+
+.settings-avatar {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: #17356b;
+  color: #facc15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.settings-profile-avatar h3 {
+  margin: 0 0 5px;
+  color: #102653;
+  font-size: 17px;
+}
+
+.settings-profile-avatar p {
+  margin: 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.settings-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.settings-field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.settings-field input,
+.settings-field select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  outline: none;
+  color: #334155;
+  background: #fff;
+  font-size: 14px;
+}
+
+.settings-field input:focus,
+.settings-field select:focus {
+  border-color: #d4a017;
+  box-shadow: 0 0 0 3px rgba(212, 160, 23, 0.12);
+}
+
+.settings-field input:disabled {
+  background: #f1f5f9;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+.settings-password-form {
+  max-width: 500px;
+}
+
+.settings-password-input {
+  display: flex;
+  align-items: center;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding-right: 10px;
+}
+
+.settings-password-input input {
+  border: none;
+  box-shadow: none !important;
+}
+
+.settings-password-input button {
+  border: none;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  display: flex;
+}
+
+.settings-hint {
+  font-size: 12px;
+  color: #64748b;
+  margin: 0;
+}
+
+.settings-save-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: fit-content;
+  padding: 12px 19px;
+  border: none;
+  border-radius: 8px;
+  background: #17356b;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: 0.2s;
+}
+
+.settings-save-button:hover {
+  background: #b8860b;
+}
+
+.settings-section-heading {
+  font-size: 15px;
+  color: #102653;
+  margin: 25px 0 12px;
+}
+
+.settings-toggle-row,
+.settings-security-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 16px 0;
+  border-bottom: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 14px;
+}
+
+.settings-security-row h3 {
+  font-size: 14px;
+  margin: 0 0 6px;
+  color: #102653;
+}
+
+.settings-security-row p {
+  font-size: 12px;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.settings-switch {
+  width: 44px;
+  height: 24px;
+  min-width: 44px;
+  border: none;
+  border-radius: 20px;
+  background: #cbd5e1;
+  cursor: pointer;
+  padding: 3px;
+  transition: 0.2s;
+}
+
+.settings-switch span {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: 0.2s;
+}
+
+.settings-switch.active {
+  background: #17356b;
+}
+
+.settings-switch.active span {
+  transform: translateX(20px);
+}
+
+.settings-success-message {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 15px;
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.settings-logout-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 17px;
+  margin-top: 25px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fff;
+  color: #dc2626;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.settings-logout-button:hover {
+  background: #fef2f2;
+}
+
+@media (max-width: 850px) {
+  .settings-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-sidebar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .settings-sidebar h3 {
+    width: 100%;
+  }
+
+  .settings-menu-item {
+    width: auto;
+    margin: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .settings-page {
+    padding: 15px;
+  }
+
+  .settings-header {
+    padding: 22px;
+  }
+
+  .settings-header h1 {
+    font-size: 23px;
+  }
+
+  .settings-sidebar,
+  .settings-main {
+    padding: 16px;
+  }
+
+  .settings-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-menu-item {
+    width: 100%;
+  }
+}
