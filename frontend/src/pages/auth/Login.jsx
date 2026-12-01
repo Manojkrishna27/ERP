@@ -7,10 +7,44 @@ import { useNavigate } from "react-router-dom";
 import { FaEye, FaEyeSlash, FaArrowRight } from "react-icons/fa";
 import "./Login.css";
 
+const demoUsers = [
+  {
+    email: "student@svec.edu.in",
+    password: "Student@123",
+    role: "Student",
+    dashboard: "/student/dashboard",
+  },
+  {
+    email: "faculty@svec.edu.in",
+    password: "Faculty@123",
+    role: "Faculty",
+    dashboard: "/faculty/dashboard",
+  },
+  {
+    email: "hod@svec.edu.in",
+    password: "HOD@123",
+    role: "HOD",
+    dashboard: "/hod/dashboard",
+  },
+  {
+    email: "vp@svec.edu.in",
+    password: "VP@123",
+    role: "Vice Principal",
+    dashboard: "/vp/dashboard",
+  },
+  {
+    email: "admin@svec.edu.in",
+    password: "Admin@123",
+    role: "Admin",
+    dashboard: "/admin/dashboard",
+  },
+];
+
 export default function Login() {
   const navigate = useNavigate();
-  const [email, setEmail] = useState("hod.cse@svec.edu.in");
-  const [password, setPassword] = useState("••••••••");
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
   const [error, setError] = useState("");
@@ -18,13 +52,38 @@ export default function Login() {
   const handleLogin = (event) => {
     event.preventDefault();
 
+    setError("");
+
     if (!email.trim() || !password.trim()) {
-      setError("Please enter your ID/email and password.");
+      setError("Please enter your email and password.");
       return;
     }
 
-    // Direct access to HOD Portal
-    navigate("/hod/dashboard");
+    const user = demoUsers.find(
+      (account) =>
+        account.email.toLowerCase() === email.trim().toLowerCase() &&
+        account.password === password
+    );
+
+    if (!user) {
+      setError("Invalid email or password. Please try again.");
+      return;
+    }
+
+    // Store demo login information
+    const loginData = {
+      email: user.email,
+      role: user.role,
+    };
+
+    if (rememberMe) {
+      localStorage.setItem("demoUser", JSON.stringify(loginData));
+    } else {
+      sessionStorage.setItem("demoUser", JSON.stringify(loginData));
+    }
+
+    // Redirect according to user role
+    navigate(user.dashboard);
   };
 
   return (
@@ -67,7 +126,6 @@ export default function Login() {
       {/* RIGHT LOGIN PANEL */}
       <section className="portal-panel">
         <div className="portal-container">
-
           <div className="login-card">
 
             <header className="portal-header">
@@ -139,7 +197,6 @@ export default function Login() {
 
               {/* REMEMBER ME AND FORGOT PASSWORD */}
               <div className="login-options">
-
                 <label className="remember-option">
                   <input
                     type="checkbox"
@@ -160,7 +217,6 @@ export default function Login() {
                 >
                   Forgot password?
                 </button>
-
               </div>
 
               {error && (
@@ -174,12 +230,11 @@ export default function Login() {
                 type="submit"
                 className="sign-in-button"
               >
-                Sign In to HOD Portal <FaArrowRight />
+                Sign In <FaArrowRight />
               </button>
 
             </form>
           </div>
-
         </div>
       </section>
     </main>

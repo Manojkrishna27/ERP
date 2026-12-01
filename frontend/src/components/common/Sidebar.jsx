@@ -25,7 +25,7 @@ const menuItems = [
   { name: "Career & Campus", path: "/student/career", icon: BriefcaseBusiness },
 ];
 
-function Sidebar() {
+function Sidebar({ onLogout }) {
   return (
     <aside className="student-sidebar">
       <div className="sidebar-brand">
@@ -66,7 +66,11 @@ function Sidebar() {
           <span>Settings</span>
         </NavLink>
 
-        <button className="sidebar-link logout-link">
+        <button
+          type="button"
+          className="sidebar-link logout-link"
+          onClick={onLogout}
+        >
           <LogOut size={19} />
           <span>Logout</span>
         </button>
