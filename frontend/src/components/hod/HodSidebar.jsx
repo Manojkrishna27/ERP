@@ -1,67 +1,69 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import {
-  FaChartPie,
-  FaBookOpen,
-  FaChalkboardTeacher,
-  FaUserGraduate,
-  FaClipboardCheck,
-  FaChartBar,
-  FaBullhorn,
-  FaTimes,
-  FaSignOutAlt,
-  FaUniversity
-} from 'react-icons/fa';
-import collegeLogo from '../../assets/images/college-logo.png';
+  LayoutDashboard,
+  BookOpen,
+  Users,
+  UserCheck,
+  ClipboardCheck,
+  BarChart3,
+  MessageSquare,
+  LogOut,
+  GraduationCap,
+  X,
+} from 'lucide-react';
 import { useHod } from '../../data/HodContext';
 
 const navLinks = [
-  { label: 'Dashboard',           path: '/hod/dashboard',     icon: FaChartPie },
-  { label: 'Academics',           path: '/hod/academics',     icon: FaBookOpen },
-  { label: 'Faculty Management',  path: '/hod/faculty',       icon: FaChalkboardTeacher },
-  { label: 'Student Oversight',   path: '/hod/students',      icon: FaUserGraduate },
-  { label: 'Approvals',           path: '/hod/approvals',     icon: FaClipboardCheck, badgeKey: 'pendingApprovalsCount' },
-  { label: 'Reports',             path: '/hod/reports',       icon: FaChartBar },
-  { label: 'Communication',       path: '/hod/communication', icon: FaBullhorn },
+  { label: 'Dashboard',          path: '/hod/dashboard',     icon: LayoutDashboard },
+  { label: 'Academics',          path: '/hod/academics',     icon: BookOpen },
+  { label: 'Faculty Management', path: '/hod/faculty',       icon: Users },
+  { label: 'Student Oversight',  path: '/hod/students',      icon: UserCheck },
+  { label: 'Approvals',          path: '/hod/approvals',     icon: ClipboardCheck, badgeKey: 'pendingApprovalsCount' },
+  { label: 'Reports',            path: '/hod/reports',       icon: BarChart3 },
+  { label: 'Communication',      path: '/hod/communication', icon: MessageSquare },
 ];
 
 export default function HodSidebar({ isOpen, toggleSidebar }) {
   const { departmentInfo } = useHod();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    localStorage.clear();
+    sessionStorage.clear();
+    navigate('/', { replace: true });
+  };
 
   return (
     <>
-      {isOpen && <div className="hod-backdrop" onClick={toggleSidebar} />}
+      {isOpen && <div className="hod-backdrop d-lg-none" onClick={toggleSidebar} />}
 
       <aside className={`hod-sidebar ${isOpen ? 'open' : ''}`}>
-
-        {/* ── BRAND HEADER ── */}
-        <div className="hod-sidebar-header">
-          <div className="d-flex align-items-center gap-2">
-            <img src={collegeLogo} alt="SVEC Logo" className="hod-logo-img" />
+        {/* Brand Header (Exact Student Portal Sidebar Style) */}
+        <div className="hod-sidebar-brand">
+          <div className="hod-brand-left">
+            <div className="hod-brand-icon">
+              <GraduationCap size={28} />
+            </div>
             <div>
-              <div className="hod-brand-title">SVEC ERP</div>
-              <div className="hod-brand-sub">Academic Suite</div>
+              <h2>SVEC</h2>
+              <span>HOD PORTAL</span>
             </div>
           </div>
+
           <button
-            className="btn btn-sm btn-link hod-close-btn d-lg-none p-1"
+            type="button"
+            className="hod-close-btn d-lg-none"
             onClick={toggleSidebar}
-            style={{ color: '#94A3B8' }}
+            aria-label="Close menu"
           >
-            <FaTimes />
+            <X size={20} />
           </button>
         </div>
 
-        {/* ── DEPARTMENT CHIP ── */}
-        <div className="hod-dept-tag">
-          <FaUniversity style={{ color: '#ffc817', fontSize: '1rem', flexShrink: 0 }} />
-          <div>
-            <div className="hod-dept-name">{departmentInfo.code} — HOD Portal</div>
-            <span className="hod-dept-sem">{departmentInfo.currentSemester} · AY {departmentInfo.academicYear}</span>
-          </div>
-        </div>
+        <div className="hod-sidebar-section-title">MAIN MENU</div>
 
-        {/* ── NAVIGATION ── */}
+        {/* Navigation */}
         <nav className="hod-nav-links">
           {navLinks.map(({ label, path, icon: Icon, badgeKey }) => {
             const badge = badgeKey ? departmentInfo.stats[badgeKey] : null;
@@ -72,8 +74,8 @@ export default function HodSidebar({ isOpen, toggleSidebar }) {
                 className={({ isActive }) => `hod-nav-item ${isActive ? 'active' : ''}`}
                 onClick={() => window.innerWidth < 992 && toggleSidebar()}
               >
-                <div className="d-flex align-items-center gap-3">
-                  <Icon className="hod-nav-icon" />
+                <div className="hod-nav-item-left">
+                  <Icon size={19} />
                   <span>{label}</span>
                 </div>
                 {badge > 0 && <span className="hod-badge-counter">{badge}</span>}
@@ -82,19 +84,18 @@ export default function HodSidebar({ isOpen, toggleSidebar }) {
           })}
         </nav>
 
-        {/* ── FOOTER / USER ── */}
-        <div className="hod-sidebar-footer">
-          <div className="hod-user-info">
-            <div className="hod-avatar">KR</div>
-            <div className="hod-user-meta">
-              <span className="hod-user-name">Dr. K. S. Ramanathan</span>
-              <span className="hod-user-role">Head of Department · CSE</span>
+        {/* Bottom Logout */}
+        <div className="hod-sidebar-bottom">
+          <button
+            type="button"
+            className="hod-nav-item hod-logout-btn"
+            onClick={handleLogout}
+          >
+            <div className="hod-nav-item-left">
+              <LogOut size={19} />
+              <span>Logout</span>
             </div>
-          </div>
-          <NavLink to="/" className="hod-logout-link">
-            <FaSignOutAlt />
-            Sign Out
-          </NavLink>
+          </button>
         </div>
       </aside>
     </>

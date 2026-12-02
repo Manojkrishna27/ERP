@@ -5,16 +5,16 @@ import {
 import { useHod } from '../../data/HodContext';
 
 const statusColor = {
-  'Completed':   { bg: '#DCFCE7', color: '#16A34A' },
-  'In Progress': { bg: '#FEF3C7', color: '#D97706' },
-  'Pending':     { bg: '#F1F5F9', color: '#64748B' },
+  'Completed':   { bg: '#e7f6ed', color: '#29935c' },
+  'In Progress': { bg: '#fff0df', color: '#d58b35' },
+  'Pending':     { bg: '#edf0f5', color: '#8290a6' },
 };
 
 const courseStatusColor = {
-  'On Track':        { bg: '#DCFCE7', color: '#16A34A' },
+  'On Track':        { bg: '#e7f6ed', color: '#29935c' },
   'Ahead':           { bg: '#CCFBF1', color: '#0D9488' },
-  'Behind Schedule': { bg: '#FEF3C7', color: '#D97706' },
-  'Lagging':         { bg: '#FEE2E2', color: '#DC2626' },
+  'Behind Schedule': { bg: '#fff0df', color: '#d58b35' },
+  'Lagging':         { bg: '#fff0f0', color: '#c14c4c' },
 };
 
 export default function HodAcademics() {
@@ -50,7 +50,7 @@ export default function HodAcademics() {
     <div>
       {/* TAB BAR + ACTION */}
       <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-        <div style={{ display: 'flex', gap: 4, background: 'white', padding: 4, borderRadius: 10, border: '1px solid #E2E8F0' }}>
+        <div style={{ display: 'flex', gap: 4, background: 'white', padding: 4, borderRadius: 10, border: '1px solid #e9edf4' }}>
           {tabs.map(t => (
             <button
               key={t.id}
@@ -58,10 +58,10 @@ export default function HodAcademics() {
               style={{
                 padding: '0.42rem 0.95rem', border: 'none', borderRadius: 8,
                 fontSize: '0.84rem', fontWeight: tab === t.id ? 700 : 500, cursor: 'pointer',
-                background: tab === t.id ? '#ffc817' : 'transparent',
-                color: tab === t.id ? '#10234a' : '#64748B',
+                background: tab === t.id ? '#f5c842' : 'transparent',
+                color: tab === t.id ? '#10264b' : '#8290a6',
                 transition: 'all 0.15s',
-                boxShadow: tab === t.id ? '0 2px 8px rgba(255,200,23,0.35)' : 'none'
+                boxShadow: tab === t.id ? '0 2px 8px rgba(245,200,66,0.28)' : 'none'
               }}
             >{t.label}</button>
           ))}
@@ -82,7 +82,7 @@ export default function HodAcademics() {
           {/* Filter row */}
           <div className="d-flex flex-wrap gap-2 mb-3">
             <div style={{ position: 'relative', flex: '1 1 240px', maxWidth: 320 }}>
-              <FaSearch style={{ position: 'absolute', left: 11, top: '50%', transform: 'translateY(-50%)', color: '#94A3B8', fontSize: '0.78rem' }} />
+              <FaSearch style={{ position: 'absolute', left: 11, top: '50%', transform: 'translateY(-50%)', color: '#9aa5b5', fontSize: '0.78rem' }} />
               <input
                 className="form-control"
                 style={{ paddingLeft: 32, fontSize: '0.84rem' }}
@@ -101,15 +101,15 @@ export default function HodAcademics() {
 
           <div className="hod-card mb-0">
             <div className="hod-card-header">
-              <span className="hod-card-title"><FaBookOpen style={{ color: '#dcae18' }} /> Department Curricular Offerings</span>
+              <span className="hod-card-title"><FaBookOpen style={{ color: '#bd941d' }} /> Department Curricular Offerings</span>
               <span className="hod-badge hod-badge-gray">{filtered.length} courses</span>
             </div>
             <div style={{ overflowX: 'auto' }}>
               <table className="table mb-0" style={{ fontSize: '0.84rem' }}>
                 <thead>
-                  <tr style={{ background: '#F8FAFC', borderBottom: '1px solid #E2E8F0' }}>
+                  <tr style={{ background: '#f9fafc', borderBottom: '1px solid #e9edf4' }}>
                     {['Code & Title', 'Semester · Type', 'Faculty', 'Sections', 'Coverage vs Target', 'Status', ''].map(h => (
-                      <th key={h} style={{ padding: '0.65rem 1rem', fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.4px', color: '#64748B', fontWeight: 600, whiteSpace: 'nowrap' }}>{h}</th>
+                      <th key={h} style={{ padding: '0.65rem 1rem', fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.4px', color: '#8290a6', fontWeight: 600, whiteSpace: 'nowrap' }}>{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -117,31 +117,31 @@ export default function HodAcademics() {
                   {filtered.map((c, i) => {
                     const cs = courseStatusColor[c.status] || courseStatusColor['On Track'];
                     const diff = c.coverage - c.targetCoverage;
-                    const barColor = diff < -5 ? '#DC2626' : diff < 0 ? '#D97706' : '#16A34A';
+                    const barColor = diff < -5 ? '#c14c4c' : diff < 0 ? '#d58b35' : '#29935c';
                     return (
-                      <tr key={c.id} style={{ borderBottom: i < filtered.length - 1 ? '1px solid #F1F5F9' : 'none' }}>
+                      <tr key={c.id} style={{ borderBottom: i < filtered.length - 1 ? '1px solid #edf0f5' : 'none' }}>
                         <td style={{ padding: '0.9rem 1rem' }}>
-                          <div style={{ fontWeight: 700, color: '#594400', fontSize: '0.78rem', letterSpacing: '0.3px' }}>{c.id}</div>
-                          <div style={{ fontWeight: 600, color: '#1E293B', fontSize: '0.84rem', marginTop: 2 }}>{c.name}</div>
+                          <div style={{ fontWeight: 700, color: '#9b761e', fontSize: '0.78rem', letterSpacing: '0.3px' }}>{c.id}</div>
+                          <div style={{ fontWeight: 600, color: '#172b4d', fontSize: '0.84rem', marginTop: 2 }}>{c.name}</div>
                         </td>
                         <td style={{ padding: '0.9rem 1rem' }}>
-                          <div style={{ fontSize: '0.78rem', color: '#475569' }}>{c.sem}</div>
-                          <span style={{ fontSize: '0.68rem', background: c.type.includes('Elective') ? '#EDE9FE' : '#F1F5F9', color: c.type.includes('Elective') ? '#7C3AED' : '#475569', padding: '1px 7px', borderRadius: 4, fontWeight: 600, marginTop: 3, display: 'inline-block' }}>{c.type}</span>
+                          <div style={{ fontSize: '0.78rem', color: '#53627b' }}>{c.sem}</div>
+                          <span style={{ fontSize: '0.68rem', background: c.type.includes('Elective') ? '#EDE9FE' : '#edf0f5', color: c.type.includes('Elective') ? '#7C3AED' : '#53627b', padding: '1px 7px', borderRadius: 4, fontWeight: 600, marginTop: 3, display: 'inline-block' }}>{c.type}</span>
                         </td>
-                        <td style={{ padding: '0.9rem 1rem', fontSize: '0.82rem', color: '#334155' }}>{c.faculty}</td>
+                        <td style={{ padding: '0.9rem 1rem', fontSize: '0.82rem', color: '#263956' }}>{c.faculty}</td>
                         <td style={{ padding: '0.9rem 1rem' }}>
                           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 3 }}>
                             {c.sections.map(s => (
-                              <span key={s} style={{ fontSize: '0.68rem', background: '#fff3b8', color: '#594400', border: '1px solid #f6d96b', padding: '1px 6px', borderRadius: 4, fontWeight: 700 }}>{s}</span>
+                              <span key={s} style={{ fontSize: '0.68rem', background: '#fff5d8', color: '#9b761e', border: '1px solid #f5c842', padding: '1px 6px', borderRadius: 4, fontWeight: 700 }}>{s}</span>
                             ))}
                           </div>
                         </td>
                         <td style={{ padding: '0.9rem 1rem', minWidth: 160 }}>
                           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.72rem', marginBottom: 5 }}>
                             <span style={{ fontWeight: 700, color: barColor }}>{c.coverage}%</span>
-                            <span style={{ color: '#94A3B8' }}>target {c.targetCoverage}%</span>
+                            <span style={{ color: '#9aa5b5' }}>target {c.targetCoverage}%</span>
                           </div>
-                          <div style={{ height: 6, background: '#F1F5F9', borderRadius: 999, overflow: 'hidden' }}>
+                          <div style={{ height: 6, background: '#edf0f5', borderRadius: 999, overflow: 'hidden' }}>
                             <div style={{ height: '100%', width: `${c.coverage}%`, background: barColor, borderRadius: 999, transition: 'width 0.4s' }} />
                           </div>
                         </td>
@@ -179,18 +179,18 @@ export default function HodAcademics() {
                   style={{
                     padding: '0.85rem 1.25rem',
                     cursor: 'pointer',
-                    borderBottom: '1px solid #F1F5F9',
-                    background: selectedCourse.id === c.id ? '#ffc817' : 'transparent',
+                    borderBottom: '1px solid #edf0f5',
+                    background: selectedCourse.id === c.id ? '#f5c842' : 'transparent',
                     transition: 'background 0.15s'
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{ fontWeight: 700, fontSize: '0.84rem', color: selectedCourse.id === c.id ? '#10234a' : '#1E293B' }}>
+                    <span style={{ fontWeight: 700, fontSize: '0.84rem', color: selectedCourse.id === c.id ? '#10264b' : '#172b4d' }}>
                       {c.id}: {c.name}
                     </span>
-                    <span style={{ fontSize: '0.72rem', fontWeight: 700, color: selectedCourse.id === c.id ? '#594400' : '#64748B' }}>{c.coverage}%</span>
+                    <span style={{ fontSize: '0.72rem', fontWeight: 700, color: selectedCourse.id === c.id ? '#9b761e' : '#8290a6' }}>{c.coverage}%</span>
                   </div>
-                  <div style={{ fontSize: '0.72rem', color: selectedCourse.id === c.id ? '#594400' : '#64748B', marginTop: 2 }}>{c.faculty}</div>
+                  <div style={{ fontSize: '0.72rem', color: selectedCourse.id === c.id ? '#9b761e' : '#8290a6', marginTop: 2 }}>{c.faculty}</div>
                 </div>
               ))}
             </div>
@@ -201,8 +201,8 @@ export default function HodAcademics() {
               <div className="hod-card-header">
                 <div>
                   <span className="hod-card-title">{selectedCourse.id}: {selectedCourse.name}</span>
-                  <div style={{ fontSize: '0.74rem', color: '#64748B', marginTop: 3, fontWeight: 400 }}>
-                    {selectedCourse.faculty} · Coverage: <strong style={{ color: '#594400' }}>{selectedCourse.coverage}%</strong>
+                  <div style={{ fontSize: '0.74rem', color: '#8290a6', marginTop: 3, fontWeight: 400 }}>
+                    {selectedCourse.faculty} · Coverage: <strong style={{ color: '#9b761e' }}>{selectedCourse.coverage}%</strong>
                   </div>
                 </div>
                 <span className="hod-badge hod-badge-gold">HOD Certified</span>
@@ -216,14 +216,14 @@ export default function HodAcademics() {
                       style={{
                         padding: '0.9rem 1rem',
                         borderRadius: 10,
-                        border: '1px solid #E2E8F0',
-                        background: '#FAFCFF',
+                        border: '1px solid #e9edf4',
+                        background: '#f9fafc',
                         display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 8
                       }}
                     >
                       <div>
-                        <div style={{ fontWeight: 600, color: '#1E293B', fontSize: '0.84rem' }}>Unit {u.unit}: {u.title}</div>
-                        <div style={{ fontSize: '0.72rem', color: '#64748B', marginTop: 3 }}>
+                        <div style={{ fontWeight: 600, color: '#172b4d', fontSize: '0.84rem' }}>Unit {u.unit}: {u.title}</div>
+                        <div style={{ fontSize: '0.72rem', color: '#8290a6', marginTop: 3 }}>
                           {u.lecturesTaken} of {u.planned} lectures completed
                         </div>
                       </div>
@@ -261,9 +261,9 @@ export default function HodAcademics() {
                 style={{
                   padding: '1rem 1.1rem',
                   borderRadius: 10,
-                  border: conf.status === 'Unresolved' ? '1px solid #FEE2E2' : '1px solid #DCFCE7',
+                  border: conf.status === 'Unresolved' ? '1px solid #fff0f0' : '1px solid #e7f6ed',
                   background: conf.status === 'Unresolved' ? '#FFF7F7' : '#F7FFF7',
-                  borderLeft: `4px solid ${conf.status === 'Unresolved' ? '#DC2626' : '#16A34A'}`
+                  borderLeft: `4px solid ${conf.status === 'Unresolved' ? '#c14c4c' : '#29935c'}`
                 }}
               >
                 <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 6 }}>
@@ -275,13 +275,13 @@ export default function HodAcademics() {
                     {conf.status}
                   </span>
                 </div>
-                <div style={{ fontWeight: 600, color: '#1E293B', fontSize: '0.84rem', marginBottom: 8 }}>{conf.desc}</div>
+                <div style={{ fontWeight: 600, color: '#172b4d', fontSize: '0.84rem', marginBottom: 8 }}>{conf.desc}</div>
                 {conf.status === 'Unresolved' ? (
                   <button className="hod-btn hod-btn-danger hod-btn-sm" onClick={() => resolveConflict(conf.id)}>
                     Resolve Conflict
                   </button>
                 ) : (
-                  <span style={{ fontSize: '0.78rem', color: '#16A34A', fontWeight: 600 }}>
+                  <span style={{ fontSize: '0.78rem', color: '#29935c', fontWeight: 600 }}>
                     <FaCheckCircle style={{ marginRight: 4 }} /> Resolved by HOD Office
                   </span>
                 )}
@@ -301,8 +301,8 @@ export default function HodAcademics() {
               </div>
               <div style={{ overflowX: 'auto' }}>
                 <table className="table mb-0" style={{ fontSize: '0.84rem' }}>
-                  <thead><tr style={{ background: '#F8FAFC', borderBottom: '1px solid #E2E8F0' }}>
-                    {['Date & Session','Subject','QP Status'].map(h=><th key={h} style={{ padding: '0.65rem 1rem', fontSize: '0.72rem', textTransform: 'uppercase', color: '#64748B', fontWeight: 600 }}>{h}</th>)}
+                  <thead><tr style={{ background: '#f9fafc', borderBottom: '1px solid #e9edf4' }}>
+                    {['Date & Session','Subject','QP Status'].map(h=><th key={h} style={{ padding: '0.65rem 1rem', fontSize: '0.72rem', textTransform: 'uppercase', color: '#8290a6', fontWeight: 600 }}>{h}</th>)}
                   </tr></thead>
                   <tbody>
                     {[
@@ -311,9 +311,9 @@ export default function HodAcademics() {
                       { date: 'Dec 10 (AN)', sub: 'CS608 Cloud Computing', status: 'received' },
                       { date: 'Dec 11 (FN)', sub: 'CS404 Operating Systems', status: 'missing' },
                     ].map((r,i) => (
-                      <tr key={i} style={{ borderBottom: '1px solid #F1F5F9' }}>
-                        <td style={{ padding: '0.85rem 1rem', fontWeight: 600, color: '#334155', fontSize: '0.82rem' }}>{r.date}</td>
-                        <td style={{ padding: '0.85rem 1rem', color: '#475569' }}>{r.sub}</td>
+                      <tr key={i} style={{ borderBottom: '1px solid #edf0f5' }}>
+                        <td style={{ padding: '0.85rem 1rem', fontWeight: 600, color: '#263956', fontSize: '0.82rem' }}>{r.date}</td>
+                        <td style={{ padding: '0.85rem 1rem', color: '#53627b' }}>{r.sub}</td>
                         <td style={{ padding: '0.85rem 1rem' }}>
                           {r.status === 'received' && <span className="hod-badge hod-badge-green">Received (2 Sets)</span>}
                           {r.status === 'pending' && <span className="hod-badge hod-badge-amber">Pending Approval</span>}
@@ -332,12 +332,12 @@ export default function HodAcademics() {
                 <span className="hod-card-title">CT-1 Department Pass Analysis</span>
               </div>
               <div className="hod-card-body">
-                <div style={{ padding: '1rem', borderRadius: 10, background: '#fff3b8', border: '1px solid #f6d96b', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+                <div style={{ padding: '1rem', borderRadius: 10, background: '#fff5d8', border: '1px solid #f5c842', display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
                   <div>
-                    <div style={{ fontSize: '0.78rem', fontWeight: 600, color: '#594400', textTransform: 'uppercase', letterSpacing: '0.4px' }}>Overall Pass Rate</div>
-                    <div style={{ fontSize: '0.74rem', color: '#594400', marginTop: 2 }}>Target: 85% for Autonomous Accreditation</div>
+                    <div style={{ fontSize: '0.78rem', fontWeight: 600, color: '#9b761e', textTransform: 'uppercase', letterSpacing: '0.4px' }}>Overall Pass Rate</div>
+                    <div style={{ fontSize: '0.74rem', color: '#9b761e', marginTop: 2 }}>Target: 85% for Autonomous Accreditation</div>
                   </div>
-                  <div style={{ fontSize: '2rem', fontWeight: 800, color: '#10234a', letterSpacing: '-1px' }}>81.6%</div>
+                  <div style={{ fontSize: '2rem', fontWeight: 800, color: '#10264b', letterSpacing: '-1px' }}>81.6%</div>
                 </div>
                 {[
                   { sub: 'CS608: Cloud Computing', pct: 92, ok: true },
@@ -345,8 +345,8 @@ export default function HodAcademics() {
                   { sub: 'CS402: Algorithms', pct: 72, ok: false },
                   { sub: 'CS404: Operating Systems', pct: 68, ok: false },
                 ].map((r, i) => (
-                  <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.6rem 0', borderBottom: i < 3 ? '1px solid #F1F5F9' : 'none' }}>
-                    <span style={{ fontSize: '0.84rem', color: '#334155' }}>{r.sub}</span>
+                  <div key={i} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.6rem 0', borderBottom: i < 3 ? '1px solid #edf0f5' : 'none' }}>
+                    <span style={{ fontSize: '0.84rem', color: '#263956' }}>{r.sub}</span>
                     <span className={`hod-badge ${r.ok ? 'hod-badge-green' : 'hod-badge-red'}`}>{r.pct}% Pass</span>
                   </div>
                 ))}

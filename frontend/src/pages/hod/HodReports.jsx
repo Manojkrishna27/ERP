@@ -115,7 +115,7 @@ export default function HodReports() {
                     <YAxis />
                     <Tooltip />
                     <Legend />
-                    <Bar dataKey="avgAttendance" fill="#ffc817" name="Average Attendance %" />
+                    <Bar dataKey="avgAttendance" fill="#f5c842" name="Average Attendance %" />
                     <Bar dataKey="belowThreshold" fill="#ef4444" name="Students < 75%" />
                   </BarChart>
                 </ResponsiveContainer>

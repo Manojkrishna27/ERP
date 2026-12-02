@@ -3,15 +3,15 @@ import { FaBullhorn, FaCalendarAlt, FaPlus, FaPaperPlane, FaCheckDouble, FaMobil
 import { useHod } from '../../data/HodContext';
 
 const priorityStyle = {
-  Urgent:    { bg: '#FEE2E2', color: '#DC2626' },
-  Important: { bg: '#FEF3C7', color: '#D97706' },
-  General:   { bg: '#fff3b8', color: '#594400' },
+  Urgent:    { bg: '#fff0f0', color: '#c14c4c' },
+  Important: { bg: '#fff0df', color: '#d58b35' },
+  General:   { bg: '#fff5d8', color: '#9b761e' },
 };
 
 const targetStyle = {
   Faculty:    { bg: '#EDE9FE', color: '#7C3AED' },
-  Students:   { bg: '#DCFCE7', color: '#16A34A' },
-  Department: { bg: '#fff3b8', color: '#594400' },
+  Students:   { bg: '#e7f6ed', color: '#29935c' },
+  Department: { bg: '#fff5d8', color: '#9b761e' },
 };
 
 export default function HodCommunication() {
@@ -51,14 +51,14 @@ export default function HodCommunication() {
   return (
     <div>
       <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-        <div style={{ display: 'flex', gap: 4, background: 'white', padding: 4, borderRadius: 10, border: '1px solid #E2E8F0', flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', gap: 4, background: 'white', padding: 4, borderRadius: 10, border: '1px solid #e9edf4', flexWrap: 'wrap' }}>
           {tabs.map(t => (
             <button key={t.id} onClick={() => setTab(t.id)} style={{
               padding: '0.42rem 0.95rem', border: 'none', borderRadius: 8, fontSize: '0.84rem',
               fontWeight: tab === t.id ? 700 : 500, cursor: 'pointer',
-              background: tab === t.id ? '#ffc817' : 'transparent',
-              color: tab === t.id ? '#10234a' : '#64748B', transition: 'all 0.15s',
-              boxShadow: tab === t.id ? '0 2px 8px rgba(255,200,23,0.35)' : 'none'
+              background: tab === t.id ? '#f5c842' : 'transparent',
+              color: tab === t.id ? '#10264b' : '#8290a6', transition: 'all 0.15s',
+              boxShadow: tab === t.id ? '0 2px 8px rgba(245,200,66,0.28)' : 'none'
             }}>{t.label}</button>
           ))}
         </div>
@@ -80,25 +80,25 @@ export default function HodCommunication() {
           <div className="col-12 col-lg-8">
             <div className="hod-card mb-0">
               <div className="hod-card-header">
-                <span className="hod-card-title"><FaBullhorn style={{ color: '#D97706' }} /> Department Notice Board</span>
+                <span className="hod-card-title"><FaBullhorn style={{ color: '#d58b35' }} /> Department Notice Board</span>
                 <span className="hod-badge hod-badge-gray">{notices.length} notices</span>
               </div>
               <div>
                 {notices.map((n, i) => {
                   const pc = priorityStyle[n.priority] || priorityStyle.General;
-                  const tc = targetStyle[n.target] || { bg: '#F1F5F9', color: '#64748B' };
+                  const tc = targetStyle[n.target] || { bg: '#edf0f5', color: '#8290a6' };
                   return (
-                    <div key={n.id} style={{ padding: '1.1rem 1.25rem', borderBottom: i < notices.length - 1 ? '1px solid #F1F5F9' : 'none' }}>
+                    <div key={n.id} style={{ padding: '1.1rem 1.25rem', borderBottom: i < notices.length - 1 ? '1px solid #edf0f5' : 'none' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 8, flexWrap: 'wrap', gap: 6 }}>
                         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                           <span style={{ fontSize: '0.68rem', fontWeight: 700, padding: '2px 9px', borderRadius: 999, background: pc.bg, color: pc.color }}>{n.priority}</span>
                           <span style={{ fontSize: '0.68rem', fontWeight: 700, padding: '2px 9px', borderRadius: 999, background: tc.bg, color: tc.color }}>To: {n.target}</span>
                         </div>
-                        <span style={{ fontSize: '0.68rem', color: '#94A3B8' }}>{n.date} · {n.author}</span>
+                        <span style={{ fontSize: '0.68rem', color: '#9aa5b5' }}>{n.date} · {n.author}</span>
                       </div>
-                      <div style={{ fontWeight: 700, color: '#1E293B', fontSize: '0.9rem', marginBottom: 6, lineHeight: 1.3 }}>{n.title}</div>
-                      <p style={{ fontSize: '0.78rem', color: '#475569', margin: '0 0 10px', lineHeight: 1.5 }}>{n.content}</p>
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: '0.72rem', fontWeight: 600, color: '#16A34A', background: '#DCFCE7', padding: '2px 10px', borderRadius: 999 }}>
+                      <div style={{ fontWeight: 700, color: '#172b4d', fontSize: '0.9rem', marginBottom: 6, lineHeight: 1.3 }}>{n.title}</div>
+                      <p style={{ fontSize: '0.78rem', color: '#53627b', margin: '0 0 10px', lineHeight: 1.5 }}>{n.content}</p>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: '0.72rem', fontWeight: 600, color: '#29935c', background: '#e7f6ed', padding: '2px 10px', borderRadius: 999 }}>
                         <FaCheckDouble style={{ fontSize: '0.68rem' }} /> Published to Portal
                       </span>
                     </div>
@@ -115,15 +115,15 @@ export default function HodCommunication() {
               </div>
               <div className="hod-card-body" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                 {[
-                  { Icon: FaMobileAlt, title: 'Faculty SMS/WhatsApp Gateway', desc: 'Instant alerts to all 28 faculty members.', action: 'Verify Gateway', color: '#16A34A' },
-                  { Icon: FaUsers, title: 'Class Representative Group', desc: '6 CRs from Sem 4, 6, 8 for peer-cascaded notices.', action: 'Ping CRs', color: '#dcae18' },
+                  { Icon: FaMobileAlt, title: 'Faculty SMS/WhatsApp Gateway', desc: 'Instant alerts to all 28 faculty members.', action: 'Verify Gateway', color: '#29935c' },
+                  { Icon: FaUsers, title: 'Class Representative Group', desc: '6 CRs from Sem 4, 6, 8 for peer-cascaded notices.', action: 'Ping CRs', color: '#bd941d' },
                 ].map((ch, i) => (
-                  <div key={i} style={{ padding: '0.9rem', borderRadius: 10, border: '1px solid #E2E8F0', background: '#FAFCFF' }}>
+                  <div key={i} style={{ padding: '0.9rem', borderRadius: 10, border: '1px solid #e9edf4', background: '#f9fafc' }}>
                     <div style={{ display: 'flex', gap: 10, marginBottom: 6, alignItems: 'flex-start' }}>
                       <ch.Icon style={{ fontSize: '1.15rem', color: ch.color, marginTop: 2, flexShrink: 0 }} />
                       <div>
-                        <div style={{ fontWeight: 700, fontSize: '0.84rem', color: '#1E293B', marginBottom: 2 }}>{ch.title}</div>
-                        <div style={{ fontSize: '0.74rem', color: '#64748B' }}>{ch.desc}</div>
+                        <div style={{ fontWeight: 700, fontSize: '0.84rem', color: '#172b4d', marginBottom: 2 }}>{ch.title}</div>
+                        <div style={{ fontSize: '0.74rem', color: '#8290a6' }}>{ch.desc}</div>
                       </div>
                     </div>
                     <button
@@ -145,41 +145,41 @@ export default function HodCommunication() {
       {tab === 'meetings' && (
         <div className="hod-card">
           <div className="hod-card-header">
-            <span className="hod-card-title"><FaCalendarAlt style={{ color: '#dcae18' }} /> Department Meetings & Minutes of Meeting (MoM)</span>
+            <span className="hod-card-title"><FaCalendarAlt style={{ color: '#bd941d' }} /> Department Meetings & Minutes of Meeting (MoM)</span>
             <span className="hod-badge hod-badge-gray">{meetings.length} meetings</span>
           </div>
           <div>
             {meetings.map((m, i) => (
-              <div key={m.id} style={{ padding: '1.25rem', borderBottom: i < meetings.length - 1 ? '1px solid #F1F5F9' : 'none' }}>
+              <div key={m.id} style={{ padding: '1.25rem', borderBottom: i < meetings.length - 1 ? '1px solid #edf0f5' : 'none' }}>
                 <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8, gap: 8 }}>
                   <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                     <span style={{
                       fontSize: '0.68rem', fontWeight: 700, padding: '2px 9px', borderRadius: 999,
-                      background: m.status === 'Scheduled' ? '#fff3b8' : '#DCFCE7',
-                      color: m.status === 'Scheduled' ? '#594400' : '#16A34A'
+                      background: m.status === 'Scheduled' ? '#fff5d8' : '#e7f6ed',
+                      color: m.status === 'Scheduled' ? '#9b761e' : '#29935c'
                     }}>{m.status}</span>
                     <span className="hod-badge hod-badge-gray">{m.venue}</span>
                   </div>
-                  <span style={{ fontWeight: 700, color: '#594400', fontSize: '0.84rem' }}>{m.date} · {m.time}</span>
+                  <span style={{ fontWeight: 700, color: '#9b761e', fontSize: '0.84rem' }}>{m.date} · {m.time}</span>
                 </div>
-                <div style={{ fontWeight: 700, color: '#1E293B', fontSize: '0.95rem', marginBottom: 10, lineHeight: 1.3 }}>{m.title}</div>
+                <div style={{ fontWeight: 700, color: '#172b4d', fontSize: '0.95rem', marginBottom: 10, lineHeight: 1.3 }}>{m.title}</div>
 
                 <div style={{ marginBottom: 10 }}>
-                  <div style={{ fontSize: '0.68rem', fontWeight: 700, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.4px', marginBottom: 6 }}>Agenda</div>
+                  <div style={{ fontSize: '0.68rem', fontWeight: 700, color: '#9aa5b5', textTransform: 'uppercase', letterSpacing: '0.4px', marginBottom: 6 }}>Agenda</div>
                   <ul style={{ margin: 0, paddingLeft: '1.25rem', display: 'flex', flexDirection: 'column', gap: 3 }}>
                     {m.agenda.map((ag, j) => (
-                      <li key={j} style={{ fontSize: '0.78rem', color: '#475569' }}>{ag}</li>
+                      <li key={j} style={{ fontSize: '0.78rem', color: '#53627b' }}>{ag}</li>
                     ))}
                   </ul>
                 </div>
 
                 {m.actionItems && m.actionItems.length > 0 && (
-                  <div style={{ padding: '0.9rem', borderRadius: 10, background: '#F8FAFC', border: '1px solid #E2E8F0' }}>
-                    <div style={{ fontSize: '0.68rem', fontWeight: 700, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: '0.4px', marginBottom: 8 }}>Action Items</div>
+                  <div style={{ padding: '0.9rem', borderRadius: 10, background: '#f9fafc', border: '1px solid #e9edf4' }}>
+                    <div style={{ fontSize: '0.68rem', fontWeight: 700, color: '#9aa5b5', textTransform: 'uppercase', letterSpacing: '0.4px', marginBottom: 8 }}>Action Items</div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                       {m.actionItems.map((act, j) => (
                         <div key={j} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.8rem' }}>
-                          <span style={{ color: '#334155' }}>{act.task}</span>
+                          <span style={{ color: '#263956' }}>{act.task}</span>
                           <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
                             <span className="hod-badge hod-badge-gray" style={{ fontSize: '0.68rem' }}>{act.owner}</span>
                             <span className={`hod-badge ${act.status === 'Completed' || act.status === 'Done' ? 'hod-badge-green' : 'hod-badge-amber'}`} style={{ fontSize: '0.68rem' }}>{act.status}</span>
@@ -199,10 +199,10 @@ export default function HodCommunication() {
       {tab === 'admin' && (
         <div className="hod-card">
           <div className="hod-card-header">
-            <span className="hod-card-title"><FaPaperPlane style={{ color: '#dcae18' }} /> HOD Official Memo to Administration</span>
+            <span className="hod-card-title"><FaPaperPlane style={{ color: '#bd941d' }} /> HOD Official Memo to Administration</span>
           </div>
           <div className="hod-card-body">
-            <p style={{ fontSize: '0.84rem', color: '#64748B', marginBottom: '1.25rem' }}>
+            <p style={{ fontSize: '0.84rem', color: '#8290a6', marginBottom: '1.25rem' }}>
               Official channel for escalating departmental matters, lab budget proposals, and administrative authorizations to Central Administration.
             </p>
             <div className="row g-3">
