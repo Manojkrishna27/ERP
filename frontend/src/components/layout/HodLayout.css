@@ -494,6 +494,13 @@
   border: 1px solid #e9edf4;
   border-radius: 12px;
   min-width: 0;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hod-kpi-card:hover {
+  transform: translateY(-3px);
+  border-color: #d5ad37;
+  box-shadow: 0 7px 20px rgba(16, 38, 75, 0.07);
 }
 
 .hod-kpi-icon {
@@ -612,22 +619,23 @@
 }
 
 .hod-btn-primary {
-  background: #f5c842;
-  color: #10264b;
+  background: #10264b;
+  color: #ffffff;
 }
 .hod-btn-primary:hover {
-  background: #e5b730;
-  color: #10264b;
+  background: #1c3b68;
+  color: #ffffff;
+  transform: translateY(-1px);
 }
 
 .hod-btn-outline {
   background: #ffffff;
-  color: #a47d15;
+  color: #10264b;
   border: 1px solid #e1e6ee;
 }
 .hod-btn-outline:hover {
-  background: #fff8e7;
-  border-color: #f5c842;
+  background: #f4f6fa;
+  border-color: #10264b;
   color: #10264b;
 }
 
@@ -805,5 +813,21 @@
   }
   .hod-card-body {
     padding: 16px;
+  }
+  .hod-welcome h1 {
+    font-size: 21px;
+  }
+  .hod-welcome-date {
+    width: 100%;
+    font-size: 11px;
+  }
+  .modal-dialog {
+    margin: 0.75rem;
+    max-width: calc(100vw - 1.5rem);
+  }
+  .table-responsive {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 }

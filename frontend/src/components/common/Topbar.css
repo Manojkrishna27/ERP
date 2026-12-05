@@ -96,4 +96,43 @@
   border: none;
   background: transparent;
   color: #10264b;
+  cursor: pointer;
+  padding: 4px;
+}
+
+@media (max-width: 991.98px) {
+  .student-topbar {
+    padding: 0 18px;
+  }
+
+  .mobile-menu-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .topbar-search {
+    width: 240px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .student-topbar {
+    height: 64px;
+    padding: 0 14px;
+    gap: 10px;
+  }
+
+  .topbar-search {
+    display: none;
+  }
+
+  .profile-details {
+    display: none;
+  }
+
+  .topbar-actions {
+    gap: 14px;
+    margin-left: auto;
+  }
 }

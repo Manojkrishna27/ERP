@@ -10,6 +10,7 @@ import {
   Settings,
   LogOut,
   GraduationCap,
+  X,
 } from "lucide-react";
 
 import { NavLink } from "react-router-dom";
@@ -25,19 +26,32 @@ const menuItems = [
   { name: "Career & Campus", path: "/student/career", icon: BriefcaseBusiness },
 ];
 
-function Sidebar({ onLogout }) {
+function Sidebar({ onLogout, isOpen = false, onClose }) {
   return (
-    <aside className="student-sidebar">
-      <div className="sidebar-brand">
-        <div className="brand-icon">
-          <GraduationCap size={28} />
-        </div>
+    <>
+      {isOpen && <div className="student-sidebar-backdrop" onClick={onClose} />}
+      <aside className={`student-sidebar ${isOpen ? "open" : ""}`}>
+        <div className="sidebar-brand">
+          <div className="brand-icon">
+            <GraduationCap size={28} />
+          </div>
 
-        <div>
-          <h2>SVEC</h2>
-          <span>STUDENT PORTAL</span>
+          <div>
+            <h2>SVEC</h2>
+            <span>STUDENT PORTAL</span>
+          </div>
+
+          {onClose && (
+            <button
+              type="button"
+              className="sidebar-close-btn"
+              onClick={onClose}
+              aria-label="Close menu"
+            >
+              <X size={20} />
+            </button>
+          )}
         </div>
-      </div>
 
       <div className="sidebar-section-title">MAIN MENU</div>
 
@@ -52,6 +66,7 @@ function Sidebar({ onLogout }) {
               className={({ isActive }) =>
                 `sidebar-link ${isActive ? "active" : ""}`
               }
+              onClick={() => window.innerWidth < 992 && onClose?.()}
             >
               <Icon size={19} />
               <span>{item.name}</span>
@@ -61,7 +76,11 @@ function Sidebar({ onLogout }) {
       </nav>
 
       <div className="sidebar-bottom">
-        <NavLink to="/student/settings" className="sidebar-link">
+        <NavLink
+          to="/student/settings"
+          className="sidebar-link"
+          onClick={() => window.innerWidth < 992 && onClose?.()}
+        >
           <Settings size={19} />
           <span>Settings</span>
         </NavLink>
@@ -76,6 +95,7 @@ function Sidebar({ onLogout }) {
         </button>
       </div>
     </aside>
+    </>
   );
 }
 

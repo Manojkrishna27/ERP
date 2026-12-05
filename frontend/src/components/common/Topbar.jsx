@@ -8,10 +8,15 @@ import {
 
 import "./Topbar.css";
 
-function Topbar() {
+function Topbar({ onToggleSidebar }) {
   return (
     <header className="student-topbar">
-      <button className="mobile-menu-button" aria-label="Open menu">
+      <button
+        type="button"
+        className="mobile-menu-button"
+        onClick={onToggleSidebar}
+        aria-label="Open menu"
+      >
         <Menu size={22} />
       </button>
 

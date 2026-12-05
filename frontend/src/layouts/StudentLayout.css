@@ -16,3 +16,15 @@
   flex: 1;
   padding: 30px;
 }
+
+@media (max-width: 991.98px) {
+  .student-content {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .student-content {
+    padding: 14px;
+  }
+}

@@ -53,9 +53,9 @@ export default function HodApprovals() {
             <button key={t.id} onClick={() => setTab(t.id)} style={{
               padding: '0.42rem 0.95rem', border: 'none', borderRadius: 8, fontSize: '0.84rem',
               fontWeight: tab === t.id ? 700 : 500, cursor: 'pointer',
-              background: tab === t.id ? '#f5c842' : 'transparent',
-              color: tab === t.id ? '#10264b' : '#8290a6', transition: 'all 0.15s',
-              boxShadow: tab === t.id ? '0 2px 8px rgba(245,200,66,0.28)' : 'none'
+              background: tab === t.id ? '#10264b' : 'transparent',
+              color: tab === t.id ? '#ffffff' : '#65738a', transition: 'all 0.2s',
+              boxShadow: tab === t.id ? '0 2px 8px rgba(16,38,75,0.2)' : 'none'
             }}>{t.label}</button>
           ))}
         </div>

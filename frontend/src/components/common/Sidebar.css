@@ -123,3 +123,48 @@
   color: #ffb5b5;
   font-family: inherit;
 }
+
+.sidebar-close-btn {
+  display: none;
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: #c7d3e5;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.student-sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  .student-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1040;
+    transform: translateX(-100%);
+    transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .student-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-close-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .student-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(16, 38, 75, 0.5);
+    z-index: 1030;
+    backdrop-filter: blur(2px);
+  }
+}
